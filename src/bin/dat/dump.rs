@@ -35,6 +35,7 @@ pub struct Args {
     kind: Kind,
 }
 
+#[cfg(feature = "pprint")]
 fn print_site_codes(entry: &Vec<GeoSite>) {
     let mut codes: Vec<String> = entry
         .iter()
@@ -46,6 +47,7 @@ fn print_site_codes(entry: &Vec<GeoSite>) {
     }
 }
 
+#[cfg(feature = "pprint")]
 fn print_ip_codes(entry: &Vec<GeoIp>) {
     let mut codes: Vec<String> = entry
         .iter()
@@ -122,11 +124,13 @@ fn main() {
         Kind::Site => {
             let site_list = GeoSiteList::decode(file_bytes.as_slice()).unwrap();
             filter_site(&site_list.entry, keys, &out);
+            #[cfg(feature = "pprint")]
             print_site_codes(&site_list.entry);
         }
         Kind::Ip => {
             let ip_list = GeoIpList::decode(file_bytes.as_slice()).unwrap();
             filter_ip(&ip_list.entry, keys, &out);
+            #[cfg(feature = "pprint")]
             print_ip_codes(&ip_list.entry);
         }
     }

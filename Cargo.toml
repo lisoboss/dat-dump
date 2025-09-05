@@ -15,3 +15,5 @@ prost-build = "0.14"
 name = "dat-dump"
 path = "src/bin/dat/dump.rs"
 
+[features]
+pprint = []

@@ -8,12 +8,11 @@
 ## Build
 
 ```bash
-make init
-make dump-dat
+make build
 ```
 
 ## Usage
 
 ```bash
-cargo r -- --ip-path ../deploy/share/geoip.dat --site-path ../deploy/share/geosite.dat --out-path ../deploy/share/
+make run
 ```
