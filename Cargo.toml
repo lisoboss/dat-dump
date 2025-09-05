@@ -1,0 +1,17 @@
+[package]
+name = "dat-dump"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4.4.11", features = ["derive"] }
+ipnet = "2.9.0"
+prost = "0.14"
+
+[build-dependencies]
+prost-build = "0.14"
+
+[[bin]]
+name = "dat-dump"
+path = "src/bin/dat/dump.rs"
+
